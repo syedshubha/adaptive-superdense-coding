@@ -1,0 +1,35 @@
+% Figure 2 of Beyond Fidelity: Quantum-Correlation Diagnostics for
+% Superdense Coding over Noisy Links (GOMACTech 2027).
+\documentclass[10pt,tikz,border=2pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,positioning}
+\renewcommand{\rmdefault}{ptm}
+
+\begin{document}
+\begin{tikzpicture}[
+  font={\scriptsize\spaceskip=0.35em\relax},
+  >=Latex,
+  node distance=1.7mm,
+  box/.style={draw, rounded corners=1pt, inner sep=1.6pt, minimum height=4mm, align=center},
+  party/.style={font=\scriptsize\itshape, inner sep=1pt}
+]
+\node[box] (enc) {Pauli\\$U_{ij}$};
+\node[box, right=of enc] (qec) {$[[5,1,3]]$\\encode};
+\node[box, right=of qec, fill=black!8] (ch) {noisy\\channel};
+\node[box, right=of ch] (dec) {decode};
+\node[box, right=of dec] (rec) {receiver\\$U(\theta_1,\theta_2)$};
+\node[box, right=of rec] (bm) {Bell\\meas.};
+\node[box, below=2.4mm of ch, fill=black!8] (pil) {pilot pairs:\\estimate ($F$, EoF, QD)};
+
+\draw[->] (enc) -- (qec);
+\draw[->] (qec) -- (ch);
+\draw[->] (ch) -- (dec);
+\draw[->] (dec) -- (rec);
+\draw[->] (rec) -- (bm);
+\draw[->] (ch.south) -- (pil.north);
+\draw[->, dashed] (pil.east) -| (rec.south);
+
+\node[party, above=0.4mm of qec] {Alice};
+\node[party, above=0.4mm of rec] {Bob};
+\end{tikzpicture}
+\end{document}
